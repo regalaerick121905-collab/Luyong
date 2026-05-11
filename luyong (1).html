@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUYONG — Leaders United for Youth Operations and Neighborhood Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #021B3A;
+    --deep:    #042C53;
+    --mid:     #0C447C;
+    --ocean:   #185FA5;
+    --wave:    #378ADD;
+    --foam:    #85B7EB;
+    --mist:    #B5D4F4;
+    --sky:     #E6F1FB;
+    --gold:    #EF9F27;
+    --gold-lt: #FAC775;
+    --white:   #F4F9FF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS BACKGROUND ── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+    background: rgba(2,27,58,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(55,138,221,0.18);
+    transition: background 0.3s;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--wave), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--navy);
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(55,138,221,0.45);
+    letter-spacing: 0.5px;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--foam);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 18px; right: 18px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    border-radius: 2px;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    padding: 100px 5vw 60px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 760px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(55,138,221,0.15);
+    border: 1px solid rgba(55,138,221,0.35);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--foam);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s both;
+  }
+
+  .hero-badge span.dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(72px, 13vw, 160px);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  .hero-title .wave-text {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--wave);
+  }
+
+  .hero-tagline {
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--mist);
+    margin-top: 20px;
+    letter-spacing: 0.5px;
+    animation: fadeUp 0.8s 0.35s both;
+  }
+
+  .hero-full {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--foam);
+    text-transform: uppercase;
+    margin-top: 6px;
+    animation: fadeUp 0.8s 0.45s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.55s both;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    background: var(--wave);
+    color: var(--navy);
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+  .btn-outline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--foam);
+    border: 1.5px solid rgba(55,138,221,0.5);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover { border-color: var(--foam); color: var(--white); transform: translateY(-2px); }
+
+  .hero-wave {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    z-index: 2;
+    line-height: 0;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    animation: fadeUp 0.8s 0.65s both;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--foam);
+    margin-top: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 5vw;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--mist);
+    max-width: 600px;
+  }
+
+  /* ── DIVIDER WAVE ── */
+  .wave-divider {
+    position: relative;
+    z-index: 1;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  /* ── CAMPAIGNS ── */
+  #campaigns {
+    background: rgba(4,44,83,0.6);
+  }
+
+  .campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    margin-top: 52px;
+  }
+
+  .campaign-card {
+    background: rgba(12,68,124,0.25);
+    border: 1px solid rgba(55,138,221,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .campaign-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(55,138,221,0.55);
+    box-shadow: 0 20px 60px rgba(2,27,58,0.6);
+  }
+
+  .card-banner {
+    height: 8px;
+  }
+
+  .card-body {
+    padding: 28px 28px 32px;
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .card-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--mist);
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(55,138,221,0.15);
+    color: var(--foam);
+    border: 1px solid rgba(55,138,221,0.3);
+  }
+
+  /* ── PROGRAMS ── */
+  #programs {
+    background: rgba(2,27,58,0.5);
+  }
+
+  .programs-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 52px;
+    align-items: start;
+  }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 1.5px solid rgba(55,138,221,0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    height: 2px;
+    background: var(--foam);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(2,27,58,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(55,138,221,0.2);
+    flex-direction: column;
+    padding: 16px 5vw 24px;
+    z-index: 99;
+    gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(55,138,221,0.1);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .programs-layout { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  .program-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .program-item {
+    display: flex;
+    gap: 20px;
+    padding: 22px 20px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    align-items: flex-start;
+  }
+
+  .program-item:hover,
+  .program-item.active {
+    background: rgba(55,138,221,0.1);
+    border-color: rgba(55,138,221,0.25);
+  }
+
+  .program-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: rgba(55,138,221,0.35);
+    line-height: 1;
+    min-width: 40px;
+    transition: color 0.2s;
+  }
+
+  .program-item.active .program-num,
+  .program-item:hover .program-num {
+    color: var(--gold);
+  }
+
+  .program-info {}
+  .program-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .program-desc {
+    font-size: 13px;
+    color: var(--mist);
+    line-height: 1.65;
+  }
+
+  .program-spotlight {
+    position: sticky;
+    top: 100px;
+    background: rgba(12,68,124,0.3);
+    border: 1px solid rgba(55,138,221,0.25);
+    border-radius: 14px;
+    padding: 40px 36px;
+    min-height: 340px;
+  }
+
+  .spotlight-emoji {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .spotlight-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .spotlight-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--mist);
+    margin-bottom: 24px;
+  }
+
+  .spotlight-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(239,159,39,0.1);
+    border: 1px solid rgba(239,159,39,0.3);
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: rgba(4,44,83,0.55);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 52px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-emblem {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--deep) 0deg,
+      var(--mid) 90deg,
+      var(--ocean) 180deg,
+      var(--wave) 270deg,
+      var(--deep) 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto;
+    animation: spinSlow 30s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    to { transform: rotate(360deg); }
+  }
+
+  .emblem-inner {
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: spinSlow 30s linear infinite reverse;
+  }
+
+  .emblem-l {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--wave);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .emblem-year {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--foam);
+    text-transform: uppercase;
+  }
+
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .value-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .value-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(55,138,221,0.15);
+    border: 1px solid rgba(55,138,221,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .value-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .value-text {
+    font-size: 13px;
+    color: var(--mist);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--navy);
+    border-top: 1px solid rgba(55,138,221,0.15);
+    padding: 48px 5vw 36px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 6px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--foam);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(181,212,244,0.4);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  #loader-canvas { position: absolute; inset: 0; pointer-events: none; }
+
+  .loader-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .loader-emblem {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--deep), var(--mid), var(--ocean), var(--wave), var(--deep));
+    display: flex; align-items: center; justify-content: center;
+    animation: loaderSpin 3s linear infinite;
+    margin-bottom: 32px;
+  }
+  @keyframes loaderSpin { to { transform: rotate(360deg); } }
+
+  .loader-emblem-inner {
+    width: 78%; height: 78%;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    animation: loaderSpin 3s linear infinite reverse;
+  }
+
+  .loader-L {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 46px; color: var(--wave); line-height: 1;
+  }
+
+  .loader-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 100px);
+    letter-spacing: 10px; color: var(--white); line-height: 1;
+    animation: fadeUp 0.7s 0.2s both;
+  }
+
+  .loader-full {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--foam); margin-top: 8px;
+    animation: fadeUp 0.7s 0.35s both;
+  }
+
+  .loader-tagline {
+    font-size: clamp(13px, 2.5vw, 16px);
+    font-style: italic; font-weight: 300;
+    color: var(--mist); letter-spacing: 0.5px;
+    margin-top: 8px;
+    animation: fadeUp 0.7s 0.5s both;
+  }
+
+  .loader-bar-wrap {
+    width: min(320px, 70vw); height: 3px;
+    background: rgba(55,138,221,0.15);
+    border-radius: 100px;
+    margin-top: 44px; overflow: hidden;
+    animation: fadeUp 0.7s 0.55s both;
+  }
+
+  .loader-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--wave), var(--gold));
+    border-radius: 100px;
+    animation: loadProgress 2.8s cubic-bezier(0.4,0,0.2,1) 0.2s forwards;
+  }
+  @keyframes loadProgress {
+    0%   { width: 0%; }
+    60%  { width: 72%; }
+    85%  { width: 90%; }
+    100% { width: 100%; }
+  }
+
+  .loader-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px; letter-spacing: 2px;
+    color: var(--foam); margin-top: 12px;
+    animation: fadeUp 0.7s 0.55s both;
+  }
+
+  .loader-wave-bottom {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    line-height: 0; z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+
+<!-- LOADER -->
+<div id="loader">
+  <canvas id="loader-canvas"></canvas>
+  <div class="loader-content">
+    <div class="loader-emblem">
+      <div class="loader-emblem-inner">
+        <span class="loader-L">L</span>
+      </div>
+    </div>
+    <div class="loader-name">LUYONG</div>
+    <div class="loader-full">Leaders United for Youth Operations and Neighborhood Growth</div>
+    <div class="loader-tagline">"Tungo sa makamasang tipo ng kinabukasan"</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+  <div class="loader-wave-bottom">
+    <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="100">
+      <path d="M0,50 C300,100 600,10 900,55 C1150,90 1300,30 1440,50 L1440,100 L0,100 Z" fill="rgba(12,68,124,0.4)"/>
+      <path d="M0,65 C240,20 500,90 800,60 C1050,35 1280,80 1440,60 L1440,100 L0,100 Z" fill="rgba(4,44,83,0.5)"/>
+    </svg>
+  </div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-brand">
+    <div class="brand-emblem">LY</div>
+    <div class="brand-text">
+      <span class="brand-name">LUYONG</span>
+      <span class="brand-sub">Tungo sa makamasang tipo ng kinabukasan</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#campaigns">Campaigns</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#campaigns" onclick="closeMobile()">Campaigns</a>
+  <a href="#programs" onclick="closeMobile()">Programs</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Established 2025 · Marikina City, Philippines
+    </div>
+    <h1 class="hero-title">
+      LU<span class="wave-text">YO</span>NG
+    </h1>
+    <p class="hero-full">Leaders United for Youth Operations and Neighborhood Growth</p>
+    <div class="hero-cta">
+      <a href="#campaigns" class="btn-primary">Our Campaigns</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Founded</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Programs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="90">
+      <path d="M0,60 C240,100 480,20 720,55 C960,90 1200,30 1440,60 L1440,90 L0,90 Z" fill="rgba(4,44,83,0.6)"/>
+      <path d="M0,70 C300,30 600,90 900,60 C1150,35 1300,75 1440,65 L1440,90 L0,90 Z" fill="rgba(2,27,58,0.5)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <div class="reveal">
+    <div class="section-label">Campaigns</div>
+    <h2 class="section-title">The Surge<br>We're Leading</h2>
+    <p class="section-desc">Like a storm surge that reshapes coastlines, LUYONG's campaigns are powerful, purposeful, and lasting in their impact on communities.</p>
+  </div>
+
+  <div class="campaigns-grid">
+    <div class="campaign-card reveal">
+      <div class="card-banner" style="background: linear-gradient(90deg, #378ADD, #85B7EB);"></div>
+      <div class="card-body">
+        <div class="card-icon" style="background: rgba(55,138,221,0.15);">🌊</div>
+        <div class="card-title">Alon ng Kabataan</div>
+        <p class="card-text">Amplifying youth voices in local governance through leadership summits, public forum training, and direct participation in barangay-level decision-making.</p>
+        <span class="card-tag">Youth Leadership</span>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal" style="transition-delay: 0.1s">
+      <div class="card-banner" style="background: linear-gradient(90deg, #EF9F27, #FAC775);"></div>
+      <div class="card-body">
+        <div class="card-icon" style="background: rgba(239,159,39,0.12);">🔆</div>
+        <div class="card-title">Liwanag sa Bawat Sulok</div>
+        <p class="card-text">Bringing free internet access, digital literacy workshops, and technology hubs to underserved neighborhoods — because the future is digital, and it belongs to everyone.</p>
+        <span class="card-tag" style="color: var(--gold-lt); background: rgba(239,159,39,0.1); border-color: rgba(239,159,39,0.3);">Digital Access</span>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal" style="transition-delay: 0.2s">
+      <div class="card-banner" style="background: linear-gradient(90deg, #0F6E56, #1D9E75);"></div>
+      <div class="card-body">
+        <div class="card-icon" style="background: rgba(29,158,117,0.12);">🌱</div>
+        <div class="card-title">Luntiang Pamayanan</div>
+        <p class="card-text">Community-led environmental action: urban greening, waste management education, and climate resilience programs tailored for urban neighborhoods in Metro Manila.</p>
+        <span class="card-tag" style="color: #5DCAA5; background: rgba(29,158,117,0.1); border-color: rgba(29,158,117,0.3);">Environment</span>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal" style="transition-delay: 0.3s">
+      <div class="card-banner" style="background: linear-gradient(90deg, #534AB7, #8078D9);"></div>
+      <div class="card-body">
+        <div class="card-icon" style="background: rgba(83,74,183,0.12);">🤝</div>
+        <div class="card-title">Bayanihan Bloke</div>
+        <p class="card-text">Neighborhood solidarity networks connecting residents with livelihood support, mental health resources, and peer-to-peer assistance programs that strengthen community bonds.</p>
+        <span class="card-tag" style="color: #AFA9EC; background: rgba(83,74,183,0.1); border-color: rgba(83,74,183,0.3);">Community Care</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="reveal">
+    <div class="section-label">Programs</div>
+    <h2 class="section-title">Waves of<br>Change</h2>
+    <p class="section-desc">Structured, sustainable programs that create real transformation in communities — one initiative at a time.</p>
+  </div>
+
+  <div class="programs-layout">
+    <div class="program-list reveal" id="program-list">
+      <div class="program-item active" data-index="0" onclick="selectProgram(0)">
+        <div class="program-num">01</div>
+        <div class="program-info">
+          <div class="program-name">Youth Leadership Academy</div>
+          <p class="program-desc">Intensive training program equipping young leaders with governance, project management, and communication skills.</p>
+        </div>
+      </div>
+      <div class="program-item" data-index="1" onclick="selectProgram(1)">
+        <div class="program-num">02</div>
+        <div class="program-info">
+          <div class="program-name">Kabuhayan Jumpstart</div>
+          <p class="program-desc">Livelihood and micro-enterprise training for residents in underserved neighborhoods, with mentorship and seed funding.</p>
+        </div>
+      </div>
+      <div class="program-item" data-index="2" onclick="selectProgram(2)">
+        <div class="program-num">03</div>
+        <div class="program-info">
+          <div class="program-name">Eskwela sa Barangay</div>
+          <p class="program-desc">Free tutoring, school supplies distribution, and scholarship pathways for elementary and high school students.</p>
+        </div>
+      </div>
+      <div class="program-item" data-index="3" onclick="selectProgram(3)">
+        <div class="program-num">04</div>
+        <div class="program-info">
+          <div class="program-name">Health Surge Initiative</div>
+          <p class="program-desc">Medical missions, mental wellness advocacy, and nutrition programs delivered directly to communities in need.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-spotlight reveal" id="program-spotlight">
+      <div class="spotlight-emoji" id="sp-icon">🎓</div>
+      <div class="spotlight-title" id="sp-title">Youth Leadership Academy</div>
+      <div class="spotlight-body" id="sp-body">A flagship program for emerging youth leaders aged 15–30. Participants undergo workshops in community organizing, public speaking, legislative process, and ethical leadership — culminating in a capstone community project that creates real local impact.</div>
+      <span class="spotlight-badge" id="sp-tag">Flagship Program · Open Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Born from<br>the Surge</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-desc" style="margin-bottom: 24px;">LUYONG — <em>Leaders United for Youth Operations and Neighborhood Growth</em> — was founded in 2025 with one unwavering belief: that the greatest force for community change is the generation that will inherit it.</p>
+      <p style="font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--mist); margin-bottom: 36px;">Like a <em>daluyong</em> — a storm surge that cannot be stopped — we are a movement of young people and community leaders committed to reshaping the landscape of Filipino neighborhoods through service, solidarity, and sustained action.</p>
+
+      <div class="values-list">
+        <div class="value-item">
+          <div class="value-icon">🌊</div>
+          <div>
+            <div class="value-name">Lakas — Strength</div>
+            <p class="value-text">We act with the unstoppable force of a surge, undeterred by obstacles or setbacks in our mission.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <div>
+            <div class="value-name">Pagkakaisa — Unity</div>
+            <p class="value-text">Diverse voices, one direction. We are strongest when our communities move together.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🌟</div>
+          <div>
+            <div class="value-name">Kabataan — Youth</div>
+            <p class="value-text">Young leaders are not the future — they are the present. LUYONG places youth at the center of every initiative.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🏘️</div>
+          <div>
+            <div class="value-name">Pamayanan — Community</div>
+            <p class="value-text">Every program, every campaign, every action is rooted in and accountable to the neighborhoods we serve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="about-emblem">
+        <div class="emblem-inner">
+          <div class="emblem-l">L</div>
+          <div class="emblem-year">Est. 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">LUYONG</div>
+  <p class="footer-tagline">"Tungo sa makamasang tipo ng kinabukasan"</p>
+  <p class="footer-copy">© 2025 LUYONG — Leaders United for Youth Operations and Neighborhood Growth. All rights reserved.</p>
+</footer>
+
+<script>
+
+// ── LOADER ──
+(function() {
+  const loader = document.getElementById('loader');
+  const pct = document.getElementById('loader-pct');
+  const lc = document.getElementById('loader-canvas');
+  const lctx = lc.getContext('2d');
+  let lW, lH, lt = 0;
+
+  function lResize() {
+    lW = lc.width  = window.innerWidth;
+    lH = lc.height = window.innerHeight;
+  }
+  lResize();
+  window.addEventListener('resize', lResize);
+
+  const lWaves = [
+    { amp: 55, freq: 0.009, speed: 0.014, y: 0.58, alpha: 0.07 },
+    { amp: 40, freq: 0.014, speed: 0.020, y: 0.66, alpha: 0.055 },
+    { amp: 30, freq: 0.020, speed: 0.028, y: 0.74, alpha: 0.045 },
+  ];
+
+  function drawLoaderWave(w, time) {
+    lctx.beginPath();
+    lctx.moveTo(0, lH);
+    for (let x = 0; x <= lW; x += 4) {
+      const y = w.y * lH
+        + Math.sin(x * w.freq + time * w.speed * 60) * w.amp
+        + Math.sin(x * w.freq * 1.8 + time * w.speed * 38) * w.amp * 0.38;
+      lctx.lineTo(x, y);
+    }
+    lctx.lineTo(lW, lH);
+    lctx.closePath();
+    lctx.fillStyle = 'rgba(55,138,221,' + w.alpha + ')';
+    lctx.fill();
+  }
+
+  let loaderRAF;
+  function animateLoader(ts) {
+    lt = ts * 0.001;
+    lctx.clearRect(0, 0, lW, lH);
+    lWaves.forEach(w => drawLoaderWave(w, lt));
+    loaderRAF = requestAnimationFrame(animateLoader);
+  }
+  loaderRAF = requestAnimationFrame(animateLoader);
+
+  // Count up percentage display
+  let count = 0;
+  const countInterval = setInterval(() => {
+    count = Math.min(count + Math.ceil(Math.random() * 5 + 1), 100);
+    if (pct) pct.textContent = count + '%';
+    if (count >= 100) clearInterval(countInterval);
+  }, 55);
+
+  // Hide after 3 seconds
+  setTimeout(() => {
+    loader.classList.add('hide');
+    cancelAnimationFrame(loaderRAF);
+  }, 3000);
+})();
+
+
+// ── ANIMATED WAVE CANVAS ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, t = 0;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const waves = [
+  { amp: 60, freq: 0.008, speed: 0.012, y: 0.55, alpha: 0.06 },
+  { amp: 45, freq: 0.012, speed: 0.018, y: 0.62, alpha: 0.05 },
+  { amp: 35, freq: 0.018, speed: 0.024, y: 0.70, alpha: 0.04 },
+  { amp: 28, freq: 0.025, speed: 0.032, y: 0.78, alpha: 0.035 },
+];
+
+function drawWave(w, time) {
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 4) {
+    const y = w.y * H + Math.sin(x * w.freq + time * w.speed * 60) * w.amp
+              + Math.sin(x * w.freq * 1.7 + time * w.speed * 40) * w.amp * 0.4;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = `rgba(55,138,221,${w.alpha})`;
+  ctx.fill();
+}
+
+function animate(ts) {
+  t = ts * 0.001;
+  ctx.clearRect(0, 0, W, H);
+  waves.forEach(w => drawWave(w, t));
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+// ── NAV ACTIVE STATE ──
+const sections = document.querySelectorAll('section[id], footer');
+const navLinks = document.querySelectorAll('.nav-links a');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+
+// ── SCROLL REVEAL ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ── PROGRAM SWITCHER ──
+const programs = [
+  {
+    icon: '🎓',
+    title: 'Youth Leadership Academy',
+    body: 'A flagship program for emerging youth leaders aged 15–30. Participants undergo workshops in community organizing, public speaking, legislative process, and ethical leadership — culminating in a capstone community project that creates real local impact.',
+    tag: 'Flagship Program · Open Now'
+  },
+  {
+    icon: '💼',
+    title: 'Kabuhayan Jumpstart',
+    body: 'A livelihood program pairing residents with skilled mentors, business development workshops, and access to micro-financing. Participants learn practical skills, develop business plans, and receive seed support to launch sustainable community enterprises.',
+    tag: 'Livelihood · Applications Open'
+  },
+  {
+    icon: '📚',
+    title: 'Eskwela sa Barangay',
+    body: 'Every child deserves a fair start. This program deploys volunteer tutors to underserved barangays, distributes school supplies, and opens scholarship pathways to partner schools and universities for qualifying students.',
+    tag: 'Education · Year-Round'
+  },
+  {
+    icon: '❤️',
+    title: 'Health Surge Initiative',
+    body: 'Bringing healthcare closer to communities through regular medical missions, mental wellness workshops, nutrition counseling, and coordination with city health offices. Because healthy communities are the foundation of every other kind of growth.',
+    tag: 'Health & Wellness · Monthly Missions'
+  }
+];
+
+function selectProgram(idx) {
+  document.querySelectorAll('.program-item').forEach(el => el.classList.remove('active'));
+  document.querySelector(`.program-item[data-index="${idx}"]`).classList.add('active');
+  const p = programs[idx];
+  const spotlight = document.getElementById('program-spotlight');
+  spotlight.style.opacity = '0';
+  spotlight.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    document.getElementById('sp-icon').textContent = p.icon;
+    document.getElementById('sp-title').textContent = p.title;
+    document.getElementById('sp-body').textContent = p.body;
+    document.getElementById('sp-tag').textContent = p.tag;
+    spotlight.style.transition = 'opacity 0.3s, transform 0.3s';
+    spotlight.style.opacity = '1';
+    spotlight.style.transform = 'translateY(0)';
+  }, 180);
+}
+
+
+// ── HAMBURGER ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+</script>
+</body>
+</html>
